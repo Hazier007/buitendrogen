@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 
 function titleCase(s: string) {
@@ -13,27 +13,30 @@ function titleCase(s: string) {
 
 function gemeenteFromPath(pathname: string) {
   const slug = pathname.replace(/^\//, '').split('/')[0];
-  if (!slug || slug === 'over-mij' || slug === 'api' || slug === 'sitemap.xml') return null;
+  if (!slug || ['over-mij', 'over', 'privacy', 'privacybeleid', 'cookies', 'disclaimer', 'gids', 'contact'].includes(slug) || slug === 'api' || slug === 'sitemap.xml') return null;
 
   // crude slug -> name: hansbeke -> Hansbeke, sint-niklaas -> Sint Niklaas
   return titleCase(decodeURIComponent(slug).replace(/-/g, ' '));
 }
 
+function subscribeLocation(onChanged: () => void) {
+  window.addEventListener('popstate', onChanged);
+  window.addEventListener('hashchange', onChanged);
+  return () => {
+    window.removeEventListener('popstate', onChanged);
+    window.removeEventListener('hashchange', onChanged);
+  };
+}
+
+function subscribeViewport(onChanged: () => void) {
+  window.addEventListener('resize', onChanged);
+  return () => window.removeEventListener('resize', onChanged);
+}
+
 export default function FloatingShare() {
   const pathname = usePathname();
-  const [url, setUrl] = useState<string>('');
-  const [isMobile, setIsMobile] = useState(false);
-
-  useEffect(() => {
-    setUrl(window.location.href);
-  }, [pathname]);
-
-  useEffect(() => {
-    const update = () => setIsMobile(window.innerWidth < 640);
-    update();
-    window.addEventListener('resize', update);
-    return () => window.removeEventListener('resize', update);
-  }, []);
+  const url = useSyncExternalStore(subscribeLocation, () => window.location.href, () => '');
+  const isMobile = useSyncExternalStore(subscribeViewport, () => window.innerWidth < 1180, () => false);
 
   const gemeente = useMemo(() => gemeenteFromPath(pathname || '/'), [pathname]);
   const text = useMemo(() => {
@@ -83,10 +86,9 @@ export default function FloatingShare() {
       style={
         isMobile
           ? {
-              position: 'fixed',
-              left: '50%',
-              transform: 'translateX(-50%)',
-              bottom: 14,
+              position: 'relative',
+              width: 'fit-content',
+              margin: '16px auto',
               zIndex: 50,
               display: 'flex',
               flexDirection: 'row',

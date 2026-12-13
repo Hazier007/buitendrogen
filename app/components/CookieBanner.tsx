@@ -1,6 +1,6 @@
 ﻿'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState, useSyncExternalStore } from 'react';
 
 type Consent = {
   analytics: boolean;
@@ -30,21 +30,24 @@ function writeConsent(consent: Omit<Consent, 'ts'>) {
   window.dispatchEvent(new CustomEvent('cookie-consent-changed', { detail: full }));
 }
 
-export default function CookieBanner() {
-  const [open, setOpen] = useState(false);
-  const [consent, setConsent] = useState<Consent | null>(null);
+function subscribeConsent(onChanged: () => void) {
+  window.addEventListener('cookie-consent-changed', onChanged);
+  window.addEventListener('storage', onChanged);
+  return () => {
+    window.removeEventListener('cookie-consent-changed', onChanged);
+    window.removeEventListener('storage', onChanged);
+  };
+}
 
-  const hasConsent = useMemo(() => !!consent, [consent]);
+export default function CookieBanner() {
+  const [open, setOpen] = useState<boolean | null>(null);
+  const hasConsent = useSyncExternalStore(subscribeConsent, () => !!readConsent(), () => true);
 
   useEffect(() => {
-    const existing = readConsent();
-    setConsent(existing);
-    setOpen(!existing);
-
     const onOpen = () => setOpen(true);
     const onReset = () => {
       localStorage.removeItem(STORAGE_KEY);
-      setConsent(null);
+
       setOpen(true);
       window.dispatchEvent(new CustomEvent('cookie-consent-changed', { detail: null }));
     };
@@ -58,7 +61,7 @@ export default function CookieBanner() {
     };
   }, []);
 
-  if (!open) return null;
+  if (!(open ?? !hasConsent)) return null;
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-50 p-3 sm:p-4">
@@ -72,7 +75,7 @@ export default function CookieBanner() {
                 (GA4) en advertenties (Google AdSense).
               </p>
               <p className="mt-2 text-xs text-gray-500">
-                Je kan dit later aanpassen via â€œCookie-instellingenâ€ in de footer.
+                Je kan dit later aanpassen via Cookie-instellingen in de footer.
               </p>
             </div>
             <div className="flex flex-col gap-2 sm:min-w-[220px]">
@@ -80,7 +83,7 @@ export default function CookieBanner() {
                 className="rounded-xl bg-gray-900 px-4 py-2 text-sm font-semibold text-white hover:bg-gray-800"
                 onClick={() => {
                   writeConsent({ analytics: true, marketing: true });
-                  setConsent(readConsent());
+
                   setOpen(false);
                 }}
               >
@@ -90,7 +93,7 @@ export default function CookieBanner() {
                 className="rounded-xl border border-gray-300 px-4 py-2 text-sm font-semibold text-gray-900 hover:bg-gray-50"
                 onClick={() => {
                   writeConsent({ analytics: false, marketing: false });
-                  setConsent(readConsent());
+
                   setOpen(false);
                 }}
               >

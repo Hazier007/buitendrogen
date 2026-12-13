@@ -1,26 +1,15 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@theme inline{--font-sans:var(--font-geist-sans);--font-mono:var(--font-geist-mono)}
+body{font-family:Arial,Helvetica,sans-serif;color:#142940;background:white;overflow-wrap:anywhere}
+.mast>div,.brand,.mast nav,.actions{display:flex;align-items:center;gap:1.45rem;flex-wrap:wrap}
+.mast>div{max-width:68rem;margin:auto;padding:.9rem 1rem;justify-content:space-between;gap:.6rem}
+.brand{gap:.5rem;font-size:1.14rem;font-weight:bold;letter-spacing:-.03em}.mast nav{font-size:.94rem;font-weight:600;color:#334e68}
+.mast a:hover{color:#0369a1;text-decoration:underline;text-underline-offset:5px}button{cursor:pointer}
+.info{background:linear-gradient(#e9f8ff,white);padding-bottom:4rem}
+.info h1{background:radial-gradient(circle at 90% 25%,#ffdb68 0 24px,transparent 25px),radial-gradient(ellipse 75px 19px at 10% 66%,#ffffff24 99%,transparent),linear-gradient(#0284c7,#1d4ed8);padding:3.3rem 12% 4.7rem;color:white;text-align:center;font-size:clamp(2rem,4vw,2.8rem);font-weight:700;line-height:1.15;text-wrap:balance}
+.info article{max-width:50rem;width:calc(100% - 2rem);margin:-2.1rem auto 0;background:white;box-shadow:0 6px 24px #07598512;border:1px solid #d5ecfa;border-radius:1rem;padding:clamp(1.25rem,4vw,2.6rem);color:#33485e;font-size:1.05rem;line-height:1.72}
+.info h2{color:#132944;font-weight:700;font-size:1.43rem;line-height:1.3;margin:1.8rem 0 .55rem}.info h3,.info dt{color:#075985;font-weight:700}.info p+p,.info ul,.info h3{margin-top:.85rem}.info ul{list-style:disc;padding-left:1.4rem}.info a{color:#036398;text-decoration:underline;text-underline-offset:3px}.info a:hover{color:#163c89}.intro{font-size:1.32rem;line-height:1.48;color:#163957;font-weight:600}
+.factors{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-top:1rem;font-size:.98rem;line-height:1.55}.factors div{border-radius:.8rem;background:#edf8ff;padding:1rem}.factors dt{margin-bottom:.4rem}.info aside{border-left:4px solid #facc15;background:#fffbeb;padding:1rem;margin:1.2rem 0;font-size:1rem}.actions{margin-top:1.5rem;gap:1rem}.actions a:first-child{background:#0369a1;color:white;font-weight:bold;padding:.7rem 1.15rem;border-radius:.75rem;text-decoration:none}.actions a:first-child:hover{background:#1646ad}
+main:has(>div>nav){background:linear-gradient(#0369a1,#1d4ed8 11rem,#eff9ff 11rem,white 36rem)}main>div>nav:first-child,main>div>nav:first-child :is(a,span),main>div>nav+h1,main>div>nav+h1+p{color:white}main>div>nav a:hover{text-decoration:underline}main:has(>div>nav+h1){background:linear-gradient(#0369a1,#1d4ed8 19rem,#eff9ff 19rem,white 36rem)}
+@media(max-width:680px){.mast>div{justify-content:center}.mast nav{width:100%;justify-content:space-evenly;gap:.5rem;font-size:.86rem}.factors{grid-template-columns:1fr}.info h1{background:linear-gradient(#0284c7,#1d4ed8);padding:2rem 1rem 4rem}.info article{font-size:1rem}.intro{font-size:1.15rem}main:has(>div>nav+h1){background:linear-gradient(#0369a1,#1d4ed8 23rem,#eff9ff 23rem,white 36rem)}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
