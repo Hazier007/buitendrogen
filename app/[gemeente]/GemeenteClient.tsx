@@ -3,8 +3,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 
-import Header from '../components/Header';
-import Footer from '../components/Footer';
 import { type Gemeente, getGemeentesByProvince, INDEXED_GEMEENTES } from '../data/gemeentes';
 
 type WeatherData = {
@@ -122,7 +120,6 @@ export default function GemeenteClient({ gemeente, initialWeather }: Props) {
 
   return (
     <>
-      <Header />
       <main className="min-h-screen bg-gradient-to-b from-sky-50 to-white">
         <div className="max-w-4xl mx-auto px-4 py-8">
           <nav className="text-sm text-gray-500 mb-4">
@@ -228,7 +225,6 @@ export default function GemeenteClient({ gemeente, initialWeather }: Props) {
           </div>
         </div>
       </main>
-      <Footer />
     </>
   );
 }

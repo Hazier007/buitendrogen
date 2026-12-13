@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import Footer from "../components/Footer";
-import Header from "../components/Header";
 import { guides } from "../data/guides";
 
 export const metadata: Metadata = {
@@ -21,7 +19,6 @@ export const metadata: Metadata = {
 export default function GuidesIndexPage() {
   return (
     <>
-      <Header />
       <main className="min-h-screen bg-gradient-to-b from-sky-50 to-white">
         <div className="max-w-5xl mx-auto px-4 py-8">
           <nav className="text-sm text-gray-500 mb-4">
@@ -57,7 +54,6 @@ export default function GuidesIndexPage() {
           </div>
         </div>
       </main>
-      <Footer />
     </>
   );
 }

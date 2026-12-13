@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import Header from './components/Header';
-import FloatingShare from './components/FloatingShare';
+
 import AnimatedHero from './components/AnimatedHero';
 
 interface WeatherData {
@@ -228,8 +227,6 @@ const tips: string[] = [];
 
   return (
     <>
-      <Header />
-      <FloatingShare />
       <main className="min-h-screen bg-gradient-to-b from-sky-50 to-white">
         <AnimatedHero />
 

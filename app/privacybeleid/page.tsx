@@ -21,9 +21,7 @@ export const metadata: Metadata = {
 
 export default function PrivacybeleidPage() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-3xl font-bold text-gray-900">Privacybeleid</h1>
-      <p className="mt-2 text-sm text-gray-500">Laatst bijgewerkt: 25 april 2026</p>
+    <main className="info"><h1>Privacybeleid</h1><article><p className="mt-2 text-sm text-gray-500">Laatst bijgewerkt: 25 april 2026</p>
 
       <div className="prose prose-gray mt-6 max-w-none">
         <p>
@@ -105,7 +103,7 @@ export default function PrivacybeleidPage() {
         <ul>
           <li><strong>Inzage</strong> — een kopie van de gegevens die wij van u verwerken (art. 15).</li>
           <li><strong>Rectificatie</strong> — correctie van onjuiste gegevens (art. 16).</li>
-          <li><strong>Wissing</strong> ("recht om vergeten te worden") (art. 17).</li>
+          <li><strong>Wissing</strong> (&quot;recht om vergeten te worden&quot;) (art. 17).</li>
           <li><strong>Beperking</strong> van de verwerking (art. 18).</li>
           <li><strong>Gegevensoverdraagbaarheid</strong> (art. 20).</li>
           <li><strong>Bezwaar</strong> tegen verwerking op basis van gerechtvaardigd belang (art. 21).</li>
@@ -139,7 +137,6 @@ export default function PrivacybeleidPage() {
           Vragen of verzoeken? Mail ons op{' '}
           <a href="mailto:info@hazier.be">info@hazier.be</a>.
         </p>
-      </div>
-    </main>
+      </div></article></main>
   );
 }

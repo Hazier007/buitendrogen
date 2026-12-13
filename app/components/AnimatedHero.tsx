@@ -2,11 +2,11 @@
 
 export default function AnimatedHero() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-sky-400 to-blue-600 text-white">
+    <section className="relative overflow-hidden bg-gradient-to-b from-sky-600 to-blue-700 text-white">
       {/* Animated background elements */}
       <div className="absolute inset-0">
         {/* Animated sun */}
-        <div className="absolute top-6 right-8 w-16 h-16 bg-yellow-300 rounded-full opacity-80 animate-pulse">
+        <div className="absolute top-2 right-3 w-8 h-8 lg:top-6 lg:right-8 lg:w-16 lg:h-16 bg-yellow-300 rounded-full opacity-80 animate-pulse">
           <div className="absolute inset-0 w-full h-full bg-yellow-200 rounded-full animate-ping opacity-40"></div>
         </div>
 
@@ -36,7 +36,7 @@ export default function AnimatedHero() {
         </div>
 
         {/* Clothesline silhouette (optional) */}
-        <div className="absolute bottom-16 left-1/4 right-1/4 h-1 bg-white/40">
+        <div className="absolute bottom-4 left-1/4 right-1/4 h-1 bg-white/40">
           {/* T-shirt */}
           <div className="absolute -top-8 left-8 w-6 h-8 bg-white/30 rounded-sm animate-bounce-slow">
             <div className="absolute -top-1 left-1 w-4 h-2 bg-white/30 rounded-t"></div>

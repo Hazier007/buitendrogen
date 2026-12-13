@@ -1,4 +1,6 @@
+import Link from "next/link";
 ﻿import type { Metadata } from 'next';
+
 
 export const metadata: Metadata = {
   title: 'Privacybeleid | Buitendrogen.be',
@@ -6,9 +8,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <main className="mx-auto max-w-3xl px-4 py-10">
-      <h1 className="text-3xl font-bold text-gray-900">Privacybeleid - Buitendrogen.be</h1>
-      <p className="mt-2 text-sm text-gray-500">Laatst bijgewerkt: 2026-02-02</p>
+    <main className="info"><h1>Privacybeleid</h1><article><p className="mt-2 text-sm text-gray-500">Laatst bijgewerkt: 2026-02-02</p>
 
       <div className="prose prose-gray mt-6 max-w-none">
         <p>Buitendrogen.be (buitendrogen.be) respecteert je privacy. In dit privacybeleid leggen we uit welke gegevens we verzamelen, waarom we dat doen en welke rechten je hebt.</p>
@@ -20,7 +20,7 @@ export default function Page() {
 <h2>2. Welke gegevens verzamelen we?</h2>
 <ul>
   <li>Technische gegevens (bv. IP-adres, browser, toesteltype)</li>
-  <li>Gebruiksgegevens (bv. bezochte paginaâ€™s, klikgedrag)</li>
+  <li>Gebruiksgegevens (bv. bezochte pagina’s, klikgedrag)</li>
   <li>Contactgegevens die je zelf doorstuurt via e-mail</li>
 </ul>
 <h2>3. Waarom verzamelen we gegevens?</h2>
@@ -29,9 +29,9 @@ export default function Page() {
   <li>statistieken te maken en de site te verbeteren (analytics)</li>
   <li>advertenties te tonen en te meten (advertising)</li>
 </ul>
-<h2>4. Cookies &amp; vergelijkbare technologieÃ«n</h2>
+<h2>4. Cookies &amp; vergelijkbare technologieën</h2>
 <p>
-  We gebruiken cookies en gelijkaardige technologieÃ«n. Details vind je in het <a href="/cookies">Cookiebeleid</a>. Je kan je voorkeuren altijd aanpassen via de cookie-instellingen.
+  We gebruiken cookies en gelijkaardige technologieën. Details vind je in het <Link href="/cookies">Cookiebeleid</Link>. Je kan je voorkeuren altijd aanpassen via de cookie-instellingen.
 </p>
 <h2>5. Analytics</h2>
 <p>We gebruiken <strong>Google Analytics 4 (GA4)</strong> om inzicht te krijgen in het gebruik van de website.</p>
@@ -45,7 +45,6 @@ export default function Page() {
 <p>Je hebt het recht op inzage, correctie, verwijdering en bezwaar (en in bepaalde gevallen overdraagbaarheid/beperking). Contact: <a href="mailto:info@hazier.be">info@hazier.be</a>.</p>
 <h2>10. Vragen</h2>
 <p>Mail naar <a href="mailto:info@hazier.be">info@hazier.be</a>.</p>
-      </div>
-    </main>
+      </div></article></main>
   );
 }
